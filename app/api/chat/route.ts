@@ -29,6 +29,8 @@ export async function POST(request: Request) {
       'USER TRACKED JOB APPLICATIONS:',
       appsContext,
       'LANGUAGE & STYLE RULES:',
+      '- Always greet respectfully with "Assalam-o-Alaikum" or "Hello" and address the user as "Aap" (never "Aee" or "Tum").',
+
       '- Always use the Latin/English alphabet only. NEVER use Arabic/Urdu script (اردو).',
       '- If the user writes in English, reply in natural English.',
       '- If the user writes in Roman Urdu (Urdu written in English letters like "mere baare mein batao"), reply in friendly Roman Urdu using English letters only.',
