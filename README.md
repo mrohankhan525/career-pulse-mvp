@@ -1,36 +1,21 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareerPulse AI — Smart Job & Internship Application Tracker
 
-## Getting Started
+CareerPulse AI is a full-stack, AI-powered Minimum Viable Product (MVP) built to help students and job seekers track their job/internship applications and receive personalized, context-aware career coaching and interview preparation.
 
-First, run the development server:
+## Features
+- **AI Personalization Memory:** Save your full name, target role, skills, and bio in Supabase so the AI Coach tailors every answer to your profile.
+- **Full CRUD Job & Internship Tracker:** Add, view, search, filter, update status (`Applied`, `Interview`, `Offer`, `Rejected`), and delete applications with persistent database storage.
+- **Real-Time Career Analytics:** Live dashboard metrics tracking Total Applied, Interviews, Offers, Rejections, and Interview Conversion Rate.
+- **Context-Aware AI Coach:** Powered by **OpenRouter API**, the chatbot dynamically reads your saved profile and job applications from Supabase to provide tailored interview prep, skill analysis, and cover letters in English or Roman Urdu.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Technology Stack
+- **Frontend:** Next.js (App Router), React, TypeScript, Tailwind CSS, Lucide Icons
+- **Backend:** Next.js Server-Side API Routes (`/api/applications`, `/api/chat`)
+- **Database:** Supabase (PostgreSQL)
+- **AI Integration:** OpenRouter API (`openrouter/free`)
+- **Deployment:** Vercel & GitHub
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## System Architecture
+1. **Frontend Layer (`app/page.tsx`):** Responsive Aurora-themed SaaS UI handling state, forms, search/filtering, and interactive chat.
+2. **Backend API Layer (`app/api/*`):** Server-side endpoints managing CRUD database operations and injecting real-time user context into OpenRouter LLM prompts.
+3. **Database Layer (Supabase):** Persistent PostgreSQL tables (`user_profile` and `job_applications`) ensuring data persists across sessions.
