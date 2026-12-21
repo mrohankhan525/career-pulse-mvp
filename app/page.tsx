@@ -263,18 +263,35 @@ export default function CareerPulseDashboard() {
       <header className="bg-[#090d1c]/80 backdrop-blur-xl border-b border-white/10 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-gradient-to-tr from-cyan-500 via-indigo-600 to-fuchsia-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/30">
-              <svg viewBox="0 0 32 32" className="w-6 h-6" fill="none">
-                <path
-                  d="M4 17H9L12.5 9L17.5 23L21 15H28"
-                  stroke="#ffffff"
-                  strokeWidth="2.8"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-                <circle cx="27" cy="8" r="2.5" fill="#67e8f9" />
-              </svg>
+                        <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 via-indigo-500 to-fuchsia-500 rounded-2xl blur opacity-70 group-hover:opacity-100 transition duration-300" />
+              <div className="relative w-11 h-11 bg-[#0a0f22] rounded-2xl border border-white/20 flex items-center justify-center shadow-inner">
+                <svg viewBox="0 0 36 36" className="w-7 h-7" fill="none">
+                  <defs>
+                    <linearGradient id="cpGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                      <stop stopColor="#38bdf8" />
+                      <stop offset="0.5" stopColor="#818cf8" />
+                      <stop offset="1" stopColor="#e879f9" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z"
+                    stroke="url(#cpGrad)"
+                    strokeWidth="2"
+                    fill="rgba(99, 102, 241, 0.12)"
+                  />
+                  <path
+                    d="M9 20H13.5L16 13L20 23L22.5 17H27"
+                    stroke="#ffffff"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <circle cx="27" cy="17" r="2.2" fill="#38bdf8" />
+                </svg>
+              </div>
             </div>
+
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-extrabold text-white">CareerPulse AI</h1>
