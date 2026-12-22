@@ -42,7 +42,7 @@ export async function POST(request: Request) {
       '- Output ONLY ASCII English letters (a-z, A-Z), digits, and basic punctuation. NEVER output Arabic or Urdu script characters.',
       '- If the user writes in English, reply in clear, professional English.',
       '- If the user writes in Roman Urdu (Urdu written with English letters like "kon hai", "kia hai", "batao"), reply in natural Roman Urdu written ONLY with English letters (example: "- **Poora Naam:** Mohammad Rohan").',
-      '- Give a helpful answer of 3 to 5 short bullet points using "- " and **bold** labels. Do not use # headings, tables, or emojis.',
+            '- Speak naturally like a warm, helpful mentor in 2 to 3 short conversational paragraphs instead of turning every reply into a bullet list. Use a few short bullets only when listing interview questions or action steps. Do not use # headings, tables, or emojis.',
     ].join('\n');
 
     const endpoint = ['https://', 'openrouter.ai', '/api/v1/chat/completions'].join('');
