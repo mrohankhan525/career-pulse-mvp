@@ -630,26 +630,38 @@ export default function CareerPulseDashboard() {
                     )}
                   </div>
                 ))}
-                {chatLoading && (
-                  <div className="flex items-center gap-2 text-xs text-cyan-400 pl-9">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>AI Coach is analyzing your profile & jobs...</span>
+                                {chatLoading && (
+                  <div className="flex items-start gap-2.5">
+                    <div className="w-7 h-7 rounded-xl bg-indigo-500/20 text-cyan-400 flex items-center justify-center shrink-0 mt-0.5">
+                      <Bot className="w-4 h-4" />
+                    </div>
+                    <div className="rounded-2xl rounded-bl-sm bg-[#111830] border border-indigo-300/15 px-4 py-3 flex items-center gap-2.5">
+                      <span className="flex items-center gap-1">
+                        <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-bounce" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce [animation-delay:150ms]" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-fuchsia-400 animate-bounce [animation-delay:300ms]" />
+                      </span>
+                      <span className="text-xs text-slate-300">Reviewing profile &amp; tracked roles...</span>
+                    </div>
                   </div>
                 )}
+
                 <div ref={chatEndRef} />
               </div>
 
               <div className="px-3 py-2.5 border-t border-white/10 bg-[#090d1c] flex gap-1.5 overflow-x-auto">
                 <button
                   type="button"
-                  onClick={() => sendPrompt('Mere baare mein batao aur meri skills analyze karo')}
+                                    onClick={() => sendPrompt('Summarize my profile, live application metrics, and skill alignment.')}
+
                   className="text-[11px] font-medium whitespace-nowrap px-3 py-1.5 rounded-xl bg-white/5 hover:bg-indigo-500/20 text-slate-300 border border-white/10"
                 >
                   Who am I?
                 </button>
                 <button
                   type="button"
-                  onClick={() => sendPrompt('Meri saved jobs ke mutabiq 5 interview questions do')}
+                                    onClick={() => sendPrompt('Give me 5 tailored technical interview questions for my tracked roles.')}
+
                   className="text-[11px] font-medium whitespace-nowrap px-3 py-1.5 rounded-xl bg-white/5 hover:bg-indigo-500/20 text-slate-300 border border-white/10"
                 >
                   Interview Prep

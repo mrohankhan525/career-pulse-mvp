@@ -57,7 +57,10 @@ export async function POST(request: Request) {
         'X-Title': 'CareerPulse AI',
       },
       body: JSON.stringify({
-        model: 'openrouter/free',
+                model: 'openrouter/free',
+        provider: { sort: 'latency' },
+        max_tokens: 800,
+
         messages: [
           { role: 'system', content: systemPrompt },
           ...(history || []).slice(-6),
