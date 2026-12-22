@@ -6,7 +6,10 @@ const HAS_URDU_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/
 export async function POST(request: Request) {
   try {
     const { message, history } = await request.json();
-
+        const isRomanUrdu =
+      /\b(hai|hain|ho|hoon|hun|kia|kya|kon|kaun|kese|kaise|krta|karta|krna|karna|krrha|karraha|kkyun|kiyn|kyun|mera|meri|mere|apna|apni|apne|batao|btao|mujhe|mujh|tum|aap|yai|yeh|woh|wo|nahi|nhi|aur|or|mein|mai)\b/i.test(
+        message || ''
+      );
     const [{ data: applications }, { data: profile }] = await Promise.all([
       supabase
         .from('job_applications')
@@ -71,7 +74,12 @@ export async function POST(request: Request) {
               content: extraInstruction ? `${systemPrompt}\n${extraInstruction}` : systemPrompt,
             },
             ...(history || []).slice(-6),
-            { role: 'user', content: message },
+                        {
+              role: 'user',
+              content: isRomanUrdu
+                ? `${message}\n\n[Reply strictly in natural Roman Urdu using English letters a-z only. Do not reply in English and do not use Urdu script.]`
+                : `${message}\n\n[Reply strictly in natural English.]`,
+            },
           ],
         }),
       });
