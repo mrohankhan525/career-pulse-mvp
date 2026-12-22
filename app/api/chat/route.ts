@@ -43,7 +43,7 @@ export async function POST(request: Request) {
       '- Never invent personal facts that are not in the profile or tracked applications above.',
       '- Use the Latin/English alphabet only. Never use Arabic/Urdu script.',
       '- Reply in clear, professional English when the user writes in English.',
-      '- Reply in polite Roman Urdu when the user writes in Roman Urdu; greet with "Assalam-o-Alaikum" and address the user as "Aap" (never "Aee" or "Tum").',
+            '- Reply in natural, clean Roman Urdu when the user writes in Roman Urdu (use standard spellings like "Yahan", "aapke", "hain"); greet with "Assalam-o-Alaikum Mohammad Rohan," (never "Assalam-o-Alaikum Aap") and use "aap" only as a pronoun inside sentences.',
       '- Structure answers with short bullet points and clear action items.',
     ].join('\n');
 
