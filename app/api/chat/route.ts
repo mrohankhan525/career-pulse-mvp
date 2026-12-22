@@ -42,6 +42,7 @@ export async function POST(request: Request) {
       'TRACKED JOB APPLICATIONS:',
       appsContext,
       'STRICT LANGUAGE & FORMAT RULES:',
+            '- Always speak in a masculine persona in Roman Urdu (use "kar raha hoon", "bata raha hoon", "de raha hoon", never "rahi hoon").',
       '- Output ONLY ASCII English letters (a-z, A-Z), digits, and basic punctuation. NEVER output Arabic or Urdu script characters.',
       '- If the user writes in English, reply in clear, professional English.',
       '- If the user writes in Roman Urdu (Urdu written with English letters like "kon hai", "kia hai", "batao"), reply in natural Roman Urdu written ONLY with English letters (example: "- **Poora Naam:** Mohammad Rohan").',
@@ -61,10 +62,11 @@ export async function POST(request: Request) {
         },
         body: JSON.stringify({
           models: [
+            'meta-llama/llama-3.3-70b-instruct:free',
             'google/gemma-4-26b-a4b-it:free',
-            'nvidia/nemotron-3.5-lightning:free',
             'openrouter/free',
           ],
+
           provider: { sort: 'latency' },
           max_tokens: 1200,
           reasoning: { enabled: false },
