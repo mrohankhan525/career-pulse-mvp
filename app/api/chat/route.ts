@@ -43,7 +43,8 @@ export async function POST(request: Request) {
       '- Never invent personal facts that are not in the profile or tracked applications above.',
       '- Use the Latin/English alphabet only. Never use Arabic/Urdu script.',
       '- Reply in clear, professional English when the user writes in English.',
-            '- Reply in natural, clean Roman Urdu when the user writes in Roman Urdu (use standard spellings like "Yahan", "aapke", "hain"); greet with "Assalam-o-Alaikum Mohammad Rohan," (never "Assalam-o-Alaikum Aap") and use "aap" only as a pronoun inside sentences.',
+                  '- Answer the exact question directly first using facts from USER PROFILE (name, role, city, skills, bio) before anything else; never waste lines introducing yourself.',
+      '- When the user writes in Roman Urdu, use simple, everyday conversational phrasing (e.g. "Aapka poora naam Mohammad Rohan hai", "Main aapki kya madad kar sakta hoon?"). Never use awkward words like "beam", "kas", or "madad mangte".',
             '- Use only plain bullet points ("- ") and **bold** labels. Do NOT use markdown headings (#, ##, ###), markdown tables (|---|), or emojis.',
     ].join('\n');
 
