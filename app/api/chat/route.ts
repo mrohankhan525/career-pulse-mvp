@@ -63,7 +63,9 @@ export async function POST(request: Request) {
           'openrouter/free',
         ],
         provider: { sort: 'latency' },
-        max_tokens: 800,
+                max_tokens: 1500,
+        reasoning: { enabled: false },
+
 
 
         messages: [
@@ -83,11 +85,10 @@ export async function POST(request: Request) {
       );
     }
 
-        const msgObj = data.choices?.[0]?.message;
     const reply =
-      msgObj?.content?.trim() ||
-      msgObj?.reasoning?.trim() ||
-      'Please try asking again in a moment.';
+      data.choices?.[0]?.message?.content?.trim() ||
+      'Please click again for a fresh response.';
+
 
     return NextResponse.json({ reply });
   } catch (err) {
