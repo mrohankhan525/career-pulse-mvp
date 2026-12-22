@@ -57,10 +57,14 @@ export async function POST(request: Request) {
         'X-Title': 'CareerPulse AI',
       },
       body: JSON.stringify({
-                model: 'openrouter/free',
+                        models: [
+          'google/gemma-4-26b-a4b-it:free',
+          'nvidia/nemotron-3.5-lightning:free',
+          'openrouter/free',
+        ],
         provider: { sort: 'latency' },
         max_tokens: 800,
-        reasoning: { exclude: true },
+
 
         messages: [
           { role: 'system', content: systemPrompt },
