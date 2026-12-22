@@ -60,6 +60,7 @@ export async function POST(request: Request) {
                 model: 'openrouter/free',
         provider: { sort: 'latency' },
         max_tokens: 800,
+        reasoning: { exclude: true },
 
         messages: [
           { role: 'system', content: systemPrompt },
@@ -78,7 +79,12 @@ export async function POST(request: Request) {
       );
     }
 
-    const reply = data.choices?.[0]?.message?.content || 'No response generated.';
+        const msgObj = data.choices?.[0]?.message;
+    const reply =
+      msgObj?.content?.trim() ||
+      msgObj?.reasoning?.trim() ||
+      'Please try asking again in a moment.';
+
     return NextResponse.json({ reply });
   } catch (err) {
     console.error('Chat API Error:', err);
