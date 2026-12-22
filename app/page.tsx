@@ -585,7 +585,7 @@ export default function CareerPulseDashboard() {
             </div>
           </div>
           <div className="lg:col-span-5">
-            <div className="bg-[#0b1021]/90 backdrop-blur-xl rounded-3xl border border-white/15 shadow-2xl flex flex-col h-[680px] sticky top-24 overflow-hidden">
+                        <div className="bg-[#080d1d]/95 backdrop-blur-2xl rounded-3xl border border-indigo-400/25 ring-1 ring-white/10 shadow-[0_20px_70px_-15px_rgba(79,70,229,0.45)] flex flex-col h-[680px] sticky top-24 overflow-hidden">
               <div className="p-4 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 rounded-2xl bg-white/15 flex items-center justify-center">
@@ -613,11 +613,13 @@ export default function CareerPulseDashboard() {
                       </div>
                     )}
                     <div
-                      className={`max-w-[84%] rounded-2xl px-4 py-3 text-xs leading-relaxed whitespace-pre-wrap ${
+                                            className={`max-w-[85%] rounded-2xl px-4 py-3 text-[13px] leading-6 whitespace-pre-wrap ${
                         msg.role === 'user'
-                          ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white rounded-br-none'
-                          : 'bg-white/[0.05] border border-white/10 text-slate-200 rounded-bl-none'
+                          ? 'bg-gradient-to-br from-indigo-500 via-violet-600 to-fuchsia-600 text-white rounded-br-sm shadow-lg shadow-indigo-500/25'
+                          : 'bg-[#111830] border border-indigo-300/15 text-slate-100 rounded-bl-sm shadow-md'
                       }`}
+
+                       
                     >
                       {msg.content}
                     </div>
