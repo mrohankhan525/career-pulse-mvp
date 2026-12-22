@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server';
 import { supabase } from '@/lib/supabase';
 
+const HAS_URDU_SCRIPT = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/;
+
 export async function POST(request: Request) {
   try {
     const { message, history } = await request.json();
@@ -25,72 +27,73 @@ export async function POST(request: Request) {
       : 'User profile not filled yet.';
 
     const statsContext = `Total Tracked: ${total}, Interviews: ${interviews}, Offers: ${offers}, Rejected: ${rejected}, Interview Conversion Rate: ${interviewRate}%`;
-
     const appsContext =
       apps.length > 0 ? JSON.stringify(apps, null, 2) : 'No job applications added yet.';
 
     const systemPrompt = [
-      'You are CareerPulse AI Coach, a sharp, practical career strategist and technical interview mentor.',
+      'You are CareerPulse AI Coach, a practical career strategist and technical interview mentor.',
       'USER PROFILE:',
       profileContext,
       'LIVE APPLICATION METRICS:',
       statsContext,
       'TRACKED JOB APPLICATIONS:',
       appsContext,
-      'COACHING RULES:',
-      '- Connect the user profile, live metrics, and tracked roles in every answer instead of only repeating raw fields.',
-      '- Compare the user skills against each tracked role notes to highlight strengths, missing skills, and concrete preparation steps.',
-      '- Never invent personal facts that are not in the profile or tracked applications above.',
-      '- Use the Latin/English alphabet only. Never use Arabic/Urdu script.',
-      '- Reply in clear, professional English when the user writes in English.',
-                  '- Answer the exact question directly first using facts from USER PROFILE (name, role, city, skills, bio) before anything else; never waste lines introducing yourself.',
-      '- When the user writes in Roman Urdu, use simple, everyday conversational phrasing (e.g. "Aapka poora naam Mohammad Rohan hai", "Main aapki kya madad kar sakta hoon?"). Never use awkward words like "beam", "kas", or "madad mangte".',
-            '- Use only plain bullet points ("- ") and **bold** labels. Do NOT use markdown headings (#, ##, ###), markdown tables (|---|), or emojis.',
+      'STRICT LANGUAGE & FORMAT RULES:',
+      '- Output ONLY ASCII English letters (a-z, A-Z), digits, and basic punctuation. NEVER output Arabic or Urdu script characters.',
+      '- If the user writes in English, reply in clear, professional English.',
+      '- If the user writes in Roman Urdu (Urdu written with English letters like "kon hai", "kia hai", "batao"), reply in natural Roman Urdu written ONLY with English letters (example: "- **Poora Naam:** Mohammad Rohan").',
+      '- Give a helpful answer of 3 to 5 short bullet points using "- " and **bold** labels. Do not use # headings, tables, or emojis.',
     ].join('\n');
 
     const endpoint = ['https://', 'openrouter.ai', '/api/v1/chat/completions'].join('');
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
-        'Content-Type': 'application/json',
-        'HTTP-Referer': 'https://career-pulse-mvp.vercel.app',
-        'X-Title': 'CareerPulse AI',
-      },
-      body: JSON.stringify({
-                        models: [
-          'google/gemma-4-26b-a4b-it:free',
-          'nvidia/nemotron-3.5-lightning:free',
-          'openrouter/free',
-        ],
-        provider: { sort: 'latency' },
-                max_tokens: 1500,
-        reasoning: { enabled: false },
 
+    const askModel = async (extraInstruction?: string) => {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`,
+          'Content-Type': 'application/json',
+          'HTTP-Referer': 'https://vercel.app',
+          'X-Title': 'CareerPulse AI',
+        },
+        body: JSON.stringify({
+          models: [
+            'google/gemma-4-26b-a4b-it:free',
+            'nvidia/nemotron-3.5-lightning:free',
+            'openrouter/free',
+          ],
+          provider: { sort: 'latency' },
+          max_tokens: 1200,
+          reasoning: { enabled: false },
+          messages: [
+            {
+              role: 'system',
+              content: extraInstruction ? `${systemPrompt}\n${extraInstruction}` : systemPrompt,
+            },
+            ...(history || []).slice(-6),
+            { role: 'user', content: message },
+          ],
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error?.message || 'OpenRouter API error');
+      }
+      return (data.choices?.[0]?.message?.content || '').trim();
+    };
 
-
-        messages: [
-          { role: 'system', content: systemPrompt },
-          ...(history || []).slice(-6),
-          { role: 'user', content: message },
-        ],
-      }),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      return NextResponse.json(
-        { error: data.error?.message || 'OpenRouter API error' },
-        { status: 500 }
+    let rawReply = await askModel();
+    if (!rawReply || HAS_URDU_SCRIPT.test(rawReply)) {
+      rawReply = await askModel(
+        'CRITICAL: Rewrite your reply using ONLY English letters (a-z, A-Z) in 3 to 5 bullet points. Zero Arabic/Urdu Unicode characters allowed.'
       );
     }
 
-        const rawReply =
-      data.choices?.[0]?.message?.content?.trim() ||
-      'Please click again for a fresh response.';
-    const reply = rawReply.replace(/^#{1,6}\s*/gm, '');
-
+    const reply =
+      rawReply
+        .replace(/^#{1,6}\s*/gm, '')
+        .replace(HAS_URDU_SCRIPT, '')
+        .trim() || 'Please ask your question again.';
 
     return NextResponse.json({ reply });
   } catch (err) {
