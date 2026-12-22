@@ -621,7 +621,16 @@ export default function CareerPulseDashboard() {
 
                        
                     >
-                      {msg.content}
+                                            {msg.content.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+                        part.startsWith('**') && part.endsWith('**') ? (
+                          <strong key={i} className="font-semibold text-white">
+                            {part.slice(2, -2)}
+                          </strong>
+                        ) : (
+                          part
+                        )
+                      )}
+
                     </div>
                     {msg.role === 'user' && (
                       <div className="w-7 h-7 rounded-xl bg-white/10 text-slate-200 flex items-center justify-center shrink-0 mt-0.5">
