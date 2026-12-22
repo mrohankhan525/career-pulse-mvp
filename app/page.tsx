@@ -66,8 +66,10 @@ export default function CareerPulseDashboard() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content:
-        'Salam! Main aapka CareerPulse AI Coach hoon. Pehle apni Profile aur Jobs save karein—phir mujhse apne baare mein, interview prep, ya cover letter ke baare mein English ya Roman Urdu mein poochein!',
+      
+              content:
+        'Welcome to CareerPulse AI Coach. I analyze your saved profile, skills, and tracked job applications in real time to help with tailored interview questions, skill-gap feedback, and cover letters. Select a quick prompt below or ask a question to get started.',
+
     },
   ]);
   const [chatInput, setChatInput] = useState('');
@@ -595,7 +597,7 @@ export default function CareerPulseDashboard() {
                   </div>
                 </div>
                 <button
-                  onClick={() => setMessages([{ role: 'assistant', content: 'Chat cleared! Poochiye kya madad chahiye?' }])}
+                                    onClick={() => setMessages([{ role: 'assistant', content: 'Conversation reset. Ask about your tracked applications, interview preparation, or cover letters anytime.' }])}
                   className="p-2 hover:bg-white/20 rounded-xl transition"
                 >
                   <RotateCcw className="w-4 h-4" />
